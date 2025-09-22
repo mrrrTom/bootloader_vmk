@@ -1,6 +1,8 @@
 .intel_syntax noprefix
 .code16
-.org 0x7c00 #instruction form gas - only .org, u cannot use org
+#.org 0x7c00 #instruction form gas - only .org, u cannot use org
+# есть ощущение, что gcc игнорирует эту инструкцию.. 
+# и точно она конфликтует с указанием -Ttext 0x7c00 - что-то не исполняемое получается
 
 .text
 .globl _start;
@@ -17,9 +19,9 @@ halt:
 	cli #; clear interrupt flag
 	hlt #; halt execution
 
-
 hello_str:
 		.asciz "Hello world!"
+
 . = _start + 510
 .word 0xaa55 #; magic bootloader magic - marks this 512 byte sector bootable! u cannot use dw
 #.byte 0x55

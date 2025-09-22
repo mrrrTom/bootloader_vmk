@@ -37,3 +37,8 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+#built files:
+*.o
+*.bin
+*.img

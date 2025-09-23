@@ -1,0 +1,19 @@
+1. show greetings:
+	1.1. Hello, system info
+	1.2. draw ascii picture with colors
+
+2. arch
+
+boot1 (512b) - bootes boot2
+
+boot2 implements all from 3 \/
+
+3. function to implement:
+* [ ] - write simple kernel
+* [ ] - write down kernel to fat
+[ ] - collect from FAT from field reserved sectors in BPB sectors with kernel
+[ ] - load in kernel in memory from found sectors
+[ ] - collect data from bios and give it to the kernel
+[ ] - enter protected mode (enable A20, load GDT, enter protected mode)
+
+

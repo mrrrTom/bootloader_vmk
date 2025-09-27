@@ -26,3 +26,15 @@ hello_str:
 .word 0xaa55 #; magic bootloader magic - marks this 512 byte sector bootable! u cannot use dw
 #.byte 0x55
 #.byte 0xaa
+
+
+#toDo https://blog.nexoscreator.tech/2024/10/how-to-create-simple-operating-system.html - copy c program
+#toDo 2 read sometimes https://www.geeksforgeeks.org/operating-systems/guide-to-build-an-operating-system-from-scratch/
+#toDo 3 - fat file create with code
+#toDo 4 - write used fat sectors to some specific fat disk
+#toDo 5 - creat floppy with created fat
+#toDo 6 - boot1 write loader of boot2
+#toDo 7 - boot2 load from fat sector info about fat location of os
+#toDo 8 - boot2 load c os from fat with loaded secret
+#toDo 9 - give control to c os 
+#toDo 10 - ?? may be A20 need, may be need Protected Mode

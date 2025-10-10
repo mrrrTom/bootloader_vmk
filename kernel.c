@@ -10,4 +10,3 @@ void print_string(char* str) {
 void kernel_main() {
 	print_string("Hello from kernel!");
 }
-

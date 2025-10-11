@@ -15,12 +15,12 @@ _start: # you can not use 'boot', only '_start'
 
 load_floppy_data:
 	mov ah, 0x02 
-	mov al, 2 # number of sectors to read
+	mov al, 1 # number of sectors to read
 	mov ch, 0 # track/cylinder number
 	mov dh, 0 # head number
 	mov cl, 2 # 2048 - sector size 1024 sector number
 	mov dl, [boot_drive] # drive number
-	mov bx, 0x8000# [boot2_code] # memory adress to load data
+	mov bx, 0x7e00 #0x8000# [boot2_code] # memory adress to load data
 	int 0x13 #; 13h bios utility
 #	jc load_floppy_data # retry on error
 
@@ -30,17 +30,20 @@ print_loading_info:
 	lea si, disk_data_str
 	call print_string
 	#i can do dirt - no os, no restrict for writting in text section
+	
+	# print status
 	lea si, status_str
 	call print_string
 	mov al, dh
 	call print_hex_num
+
+	# print read sectors
 	lea si, sectors_read_str
 	call print_string
 	mov al, dl
 	call print_hex_num
-
-	jmp boot2_code
-
+	
+	jmp 0x7e00
 halt:
 	#cli # clear interrupt flag
 	hlt # halt execution
@@ -64,12 +67,17 @@ boot2_code:
 #-------------------------------------------------------------------------------
 # print al 8bit number
 print_hex_num:
+	# print hex prefix
 	mov ch, al
 	lea si, hex_str
 	call print_string
+
+	# print first digit
 	mov al, ch # as we print from al - we`ll get result there
 	shr al, 4
 	call print_al_hex_digit
+
+	# print second digit
 	mov al, ch
 	shl al, 4
 	shr al, 4
@@ -81,50 +89,18 @@ print_hex_num:
 print_al_hex_digit:
 	cmp al, 9
 	jg print_letter
-	add al, 48 #use 'a'
+	add al, '0'
 	call print_ascii
 	ret
 print_letter:
-# switch case
-# can be done simplier - check, thath not greater than 15 and add 97
-case_10:	
-	cmp al, 10
-	jne case_11
-	mov al, 0x61
-	call print_ascii
-	ret
-case_11:
-	cmp al, 11
-	jne case_12
-	mov al, 0x62
-	call print_ascii
-	ret
-case_12:
-	cmp al, 12
-	jne case_13
-	mov al, 0x63
-	call print_ascii
-	ret
-case_13:
-	cmp al, 13
-	jne case_14
-	mov al, 0x64
-	call print_ascii
-	ret
-case_14:
-	cmp al, 14
-	jne case_15
-	mov al, 0x65
-	call print_ascii
-	ret
-case_15:
 	cmp al, 15
-	jne case_default
-	mov al, 0x66
+	jg print_unknown
+	sub al, 10
+	add al, 'a'
 	call print_ascii
 	ret
-case_default:
-	mov al, 0x3f # unknown symbol
+print_unknown:
+	mov al, '?' # print unknown symbol
 	call print_ascii
 	ret
 
@@ -143,7 +119,7 @@ finish:
 #------------------------------------------------------------------------------
 # print ascii symb al
 print_ascii:
-	mov ah, 0x0e # write character in TTY mode
+	mov ah, 0x0e # write character in TTY modej;
 	int 0x10 #; 10h BIOS utility call - interrupt 0x10 - Video Services
 	ret
 	

@@ -1,9 +1,10 @@
 .intel_syntax noprefix
 .code16
-
+// ToDo https://github.com/vineetp6/bootloader/blob/main/linker.ld
+// link to concrete function
 .text
-.global _start;
-_start: #this is gas - you can not use boot, only _start!
+.global load_kernel;
+_load_kernel: #this is gas - you can not use boot, only _start!
 	lea si, hello_str # ; point si register to hello label memory location
 	mov ah, 0x0e #; 0x0e means 'Write Character in TTY mode'
 .loop:
